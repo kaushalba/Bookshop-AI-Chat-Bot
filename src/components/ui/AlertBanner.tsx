@@ -4,14 +4,14 @@ interface AlertBannerProps {
 }
 
 const STYLES: Record<AlertBannerProps['variant'], string> = {
-  error: 'border-red-200 bg-red-50 text-red-800',
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  warning: 'border-amber-300 bg-amber-50 text-amber-900',
+  error: 'border-red-200 bg-red-50/90 text-red-800',
+  success: 'border-emerald-200 bg-emerald-50/90 text-emerald-800',
+  warning: 'border-sky-200 bg-sky-50/90 text-sky-900',
 };
 
 export function AlertBanner({ variant, message }: AlertBannerProps) {
   return (
-    <div className={`rounded-lg border px-4 py-2.5 text-sm ${STYLES[variant]}`}>
+    <div className={`animate-fade-up rounded-xl border px-4 py-3 text-sm shadow-xs ${STYLES[variant]}`}>
       {message}
     </div>
   );
