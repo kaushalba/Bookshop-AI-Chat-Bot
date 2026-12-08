@@ -13,6 +13,7 @@ Every agent working in this repository MUST enforce these invariants:
 3. **Server-Mediated AI Only**: The LLM never writes SQL, never touches Supabase directly, and never executes unvalidated inputs. All data access flows through validated server actions/routes reusing `src/lib/services/`.
 4. **Zero-Trust Security**: Enforce Supabase Row Level Security (RLS) on every table, validate every input with schemas, check staff roles server-side, and never expose `SUPABASE_SERVICE_ROLE_KEY` or `GEMINI_API_KEY` to client bundles.
 5. **Gate-Driven Progress**: Complete each milestone's **Verification Gate** before advancing to the next milestone.
+6. **Milestone Feature Branches**: Develop each milestone on its own feature branch (`feat/m1-website-foundation`, `feat/m2-catalog-and-branches`, `feat/m3-auth-rbac-staff`, `feat/m4-p1-qa-launch`, then `feat/m5-*`..`feat/m8-*` for Part 2). Merge to `main` only after the milestone verification gate passes.
 
 ---
 
