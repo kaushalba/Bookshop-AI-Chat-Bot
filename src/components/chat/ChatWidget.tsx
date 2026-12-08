@@ -6,6 +6,17 @@ interface ChatMessage {
     role: 'user' | 'assistant';
     text: string;
 }
+function renderSafeText(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={i} className="font-semibold text-slate-900">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
 
 export function ChatWidget() {
     const [open, setOpen] = useState(false);
@@ -28,10 +39,11 @@ export function ChatWidget() {
         setLoading(true);
 
         try {
+            const history = messages.slice(1).slice(-6);
             const res = await fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: trimmed }),
+                body: JSON.stringify({ message: trimmed, history }),
             });
 
             const data = await res.json();
@@ -73,11 +85,11 @@ export function ChatWidget() {
                             <div
                                 key={idx}
                                 className={`max-w-[85%] rounded-2xl px-3.5 py-2 whitespace-pre-wrap ${msg.role === 'user'
-                                        ? 'ml-auto bg-sky-600 text-white'
-                                        : 'mr-auto border border-sky-100 bg-white text-slate-800'
+                                    ? 'ml-auto bg-sky-600 text-white'
+                                    : 'mr-auto border border-sky-100 bg-white text-slate-800'
                                     }`}
                             >
-                                {msg.text}
+                                {renderSafeText(msg.text)}
                             </div>
                         ))}
                         {loading && (
