@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getCurrentUserProfile } from '@/lib/security/roles';
 import { Navbar } from '@/components/ui/Navbar';
+import { ChatWidget } from '@/components/chat/ChatWidget';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default async function RootLayout({
         <footer className="border-t border-sky-100 bg-white/80 py-5 text-center text-xs text-slate-500 backdrop-blur-sm">
           <span className="font-medium text-sky-700">Lanka Books</span> &mdash; Catalog &amp; Branch Stock Platform
         </footer>
+         <ChatWidget />
       </body>
     </html>
   );
