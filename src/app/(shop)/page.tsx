@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { isSupabaseConfigured } from '@/lib/supabase/env';
 import { searchBooks } from '@/lib/services/books';
 import { listBranches } from '@/lib/services/branches';
+import { AlertBanner } from '@/components/ui/AlertBanner';
+import { formatLkr } from '@/components/ui/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,9 +21,10 @@ export default async function HomePage({
   return (
     <div className="space-y-8">
       {params.error === 'forbidden' && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-          Access denied: staff permissions are required for that page.
-        </div>
+        <AlertBanner
+          variant="error"
+          message="Access denied: staff permissions are required for that page."
+        />
       )}
 
       {!configured && (
@@ -92,7 +95,7 @@ export default async function HomePage({
                   <p className="text-sm text-stone-600">{book.author}</p>
                 </div>
                 <p className="mt-4 text-base font-semibold text-stone-900">
-                  LKR {Number(book.price).toLocaleString('en-LK', { minimumFractionDigits: 2 })}
+                  {formatLkr(book.price)}
                 </p>
               </Link>
             ))}

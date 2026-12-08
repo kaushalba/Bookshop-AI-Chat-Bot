@@ -10,7 +10,7 @@ import {
 import type { Book, BookWithStock, BranchStockEntry } from '@/types/database';
 
 function sanitizeSearchTerm(raw: string): string {
-  return raw.replace(/[%_(),]/g, ' ').trim();
+  return raw.replace(/[%_(),]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 export async function searchBooks(input?: {

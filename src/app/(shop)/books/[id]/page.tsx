@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getBookById } from '@/lib/services/books';
+import { formatLkr } from '@/components/ui/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,7 +32,7 @@ export default async function BookDetailPage({
         {book.isbn && <p className="mt-1 text-xs text-stone-400">ISBN: {book.isbn}</p>}
 
         <p className="mt-4 text-xl font-semibold text-stone-900">
-          LKR {Number(book.price).toLocaleString('en-LK', { minimumFractionDigits: 2 })}
+          {formatLkr(book.price)}
         </p>
 
         <p className="mt-4 text-sm leading-relaxed text-stone-700">
