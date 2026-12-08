@@ -1,5 +1,6 @@
 import { requireStaff } from '@/lib/security/roles';
 import { searchBooks } from '@/lib/services/books';
+import { AlertBanner } from '@/components/ui/AlertBanner';
 import { deleteBookAction, saveBookAction } from '../actions';
 
 export const dynamic = 'force-dynamic';
@@ -21,16 +22,8 @@ export default async function StaffBooksPage({
         </p>
       </div>
 
-      {params.error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700">
-          {params.error}
-        </div>
-      )}
-      {params.saved && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-800">
-          Book changes saved.
-        </div>
-      )}
+      {params.error && <AlertBanner variant="error" message={params.error} />}
+      {params.saved && <AlertBanner variant="success" message="Book changes saved." />}
 
       <section className="rounded-xl border border-stone-200 bg-white p-5">
         <h2 className="text-base font-semibold text-stone-900">Add New Book</h2>
@@ -99,13 +92,12 @@ export default async function StaffBooksPage({
             <div key={book.id} className="rounded-xl border border-stone-200 bg-white p-4">
               <form action={saveBookAction} className="grid gap-2 sm:grid-cols-6 sm:items-center">
                 <input type="hidden" name="id" value={book.id} />
-                <input type="hidden" name="description" value={book.description} />
-                <input type="hidden" name="isbn" value={book.isbn ?? ''} />
                 <input
                   type="text"
                   name="title"
                   defaultValue={book.title}
                   required
+                  placeholder="Title"
                   className="sm:col-span-2 rounded border border-stone-300 px-2.5 py-1.5 text-sm"
                 />
                 <input
@@ -113,6 +105,7 @@ export default async function StaffBooksPage({
                   name="author"
                   defaultValue={book.author}
                   required
+                  placeholder="Author"
                   className="rounded border border-stone-300 px-2.5 py-1.5 text-sm"
                 />
                 <select
@@ -141,6 +134,20 @@ export default async function StaffBooksPage({
                     Update
                   </button>
                 </div>
+                <input
+                  type="text"
+                  name="isbn"
+                  defaultValue={book.isbn ?? ''}
+                  placeholder="ISBN"
+                  className="sm:col-span-2 rounded border border-stone-300 px-2.5 py-1.5 text-xs"
+                />
+                <input
+                  type="text"
+                  name="description"
+                  defaultValue={book.description}
+                  placeholder="Description"
+                  className="sm:col-span-4 rounded border border-stone-300 px-2.5 py-1.5 text-xs"
+                />
               </form>
               <form action={deleteBookAction} className="mt-2">
                 <input type="hidden" name="id" value={book.id} />
