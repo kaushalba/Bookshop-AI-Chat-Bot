@@ -31,10 +31,10 @@ export default async function BooksPage({
   const clearHref = clearParams.toString() ? `/books?${clearParams.toString()}` : '/books';
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-stone-900">Books Catalog</h1>
-        <p className="mt-1 text-sm text-stone-600">
+    <div className="space-y-6 sm:space-y-8">
+      <div className="animate-fade-up">
+        <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Books Catalog</h1>
+        <p className="mt-1 text-sm text-slate-600">
           Search by title, author, or ISBN. Select up to 3 books below to compare prices and branch availability.
         </p>
       </div>
@@ -42,31 +42,33 @@ export default async function BooksPage({
       <form
         action="/books"
         method="get"
-        className="flex flex-wrap items-center gap-3 rounded-xl border border-stone-200 bg-white p-4"
+        className="animate-fade-up flex flex-col gap-3 rounded-2xl border border-sky-100 bg-white p-4 shadow-xs sm:flex-row sm:items-center"
       >
         <input
           type="text"
           name="q"
           defaultValue={query}
           placeholder="Search title, author, ISBN..."
-          className="min-w-[220px] flex-1 rounded-lg border border-stone-300 px-3.5 py-2 text-sm focus:border-stone-900 focus:outline-none"
+          className="w-full flex-1 rounded-xl border border-sky-200 bg-sky-50/30 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none"
         />
-        <select
-          name="language"
-          defaultValue={language}
-          className="rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-stone-900 focus:outline-none"
-        >
-          <option value="All">All Languages</option>
-          <option value="English">English</option>
-          <option value="Sinhala">Sinhala</option>
-          <option value="Tamil">Tamil</option>
-        </select>
-        <button
-          type="submit"
-          className="rounded-lg bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-800"
-        >
-          Filter
-        </button>
+        <div className="flex gap-2 sm:w-auto">
+          <select
+            name="language"
+            defaultValue={language}
+            className="flex-1 rounded-xl border border-sky-200 bg-white px-3 py-2.5 text-sm text-slate-700 focus:border-sky-500 focus:outline-none sm:flex-none"
+          >
+            <option value="All">All Languages</option>
+            <option value="English">English</option>
+            <option value="Sinhala">Sinhala</option>
+            <option value="Tamil">Tamil</option>
+          </select>
+          <button
+            type="submit"
+            className="rounded-xl bg-gradient-to-r from-sky-500 to-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-sky-200 transition hover:from-sky-600 hover:to-sky-700"
+          >
+            Filter
+          </button>
+        </div>
       </form>
 
       <ComparePanel books={compared} clearHref={clearHref} />
