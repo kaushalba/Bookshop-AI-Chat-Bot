@@ -63,6 +63,9 @@ export function Navbar({ userLabel, role }: NavbarProps) {
               <Link href="/staff/stock" className={navLinkClass('/staff/stock', true)}>
                 Staff Stock
               </Link>
+              <Link href="/staff/documents" className={navLinkClass('/staff/documents', true)}>
+                Staff Docs
+              </Link>
             </>
           )}
 
@@ -151,6 +154,13 @@ export function Navbar({ userLabel, role }: NavbarProps) {
                   className="rounded-lg px-3 py-2.5 text-sm font-medium text-sky-700 hover:bg-sky-50"
                 >
                   Staff Stock
+                </Link>
+                <Link
+                  href="/staff/documents"
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-sky-700 hover:bg-sky-50"
+                >
+                  Staff Docs
                 </Link>
               </>
             )}

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { compareBooks, getBookById, searchBooks } from '@/lib/services/books';
 import { getBranchById, listBranches } from '@/lib/services/branches';
 import { getBookStockByBranches } from '@/lib/services/stock';
+import { searchPolicyDocuments } from '@/lib/rag/retrieve';
 
 export const bookshopToolDeclarations: FunctionDeclaration[] = [
     {
@@ -64,6 +65,18 @@ export const bookshopToolDeclarations: FunctionDeclaration[] = [
             },
         },
     },
+
+    {
+        name: 'search_policies',
+        description: 'Search shop policies and info (returns, delivery, membership, events) using semantic search.',
+        parameters: {
+            type: Type.OBJECT,
+            properties: {
+                query: { type: Type.STRING, description: 'The customer question about policies, delivery, returns, membership, or events' },
+            },
+            required: ['query'],
+        },
+    },
 ];
 
 export async function executeBookshopTool(
@@ -106,6 +119,11 @@ export async function executeBookshopTool(
                 return { branch: await getBranchById(branch_id) };
             }
             return { branches: await listBranches() };
+        }
+        case 'search_policies': {
+            const { query } = z.object({ query: z.string().trim().min(1).max(300) }).parse(rawArgs);
+            const matches = await searchPolicyDocuments(query);
+            return { matches };
         }
         default:
             throw new Error(`Unknown tool: ${name}`);

@@ -11,4 +11,5 @@ Strict rules:
 7. Prices are in Sri Lankan Rupees (LKR).
 8. Use the conversation history to resolve follow-up replies like "yes", "that book", or "the second one".
 9. Write in clean plain text. Do not use Markdown symbols like ** or *.
+10. For questions about returns, delivery, membership, events, or store policies, ALWAYS call search_policies. If it returns no matches, say you do not have that information and suggest contacting a branch.
 `.trim();
