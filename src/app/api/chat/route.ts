@@ -5,6 +5,10 @@ import { GEMINI_MODEL, getGeminiClient } from '@/lib/ai/client';
 import { BOOKSHOP_SYSTEM_PROMPT } from '@/lib/ai/prompt';
 import { bookshopToolDeclarations, executeBookshopTool } from '@/lib/ai/tools';
 
+import { checkChatRateLimit } from '@/lib/security/rate-limit';
+import { createAdminSupabaseClient } from '@/lib/supabase/admin';
+
+
 const chatRequestSchema = z.object({
     message: z.string().trim().min(1, 'Message cannot be empty').max(500, 'Message is too long (max 500 characters)'),
     history: z
@@ -21,6 +25,13 @@ const chatRequestSchema = z.object({
 
 export async function POST(request: Request) {
     try {
+
+        //ai part
+        const limit = checkChatRateLimit(request);
+        if (!limit.allowed) {
+            return NextResponse.json({ error: limit.reason }, { status: 429 });
+        }
+
         const body = await request.json();
         const parsed = chatRequestSchema.safeParse(body);
 
@@ -55,6 +66,7 @@ export async function POST(request: Request) {
             const functionCalls = response.functionCalls;
             if (!functionCalls || functionCalls.length === 0) {
                 const reply = response.text?.trim() || 'Sorry, I could not generate a response right now.';
+                await logChatSafe(parsed.data.message, reply);
                 return NextResponse.json({ reply });
             }
 
@@ -109,4 +121,16 @@ export async function POST(request: Request) {
             { status: 503 }
         );
     }
+}
+
+async function logChatSafe(userQuery: string, botReply: string) {
+  try {
+    const admin = createAdminSupabaseClient();
+    await admin.from('chat_logs').insert({
+      user_query: userQuery,
+      bot_reply: botReply,
+    });
+  } catch (err) {
+    console.error('Chat log error:', err);
+  }
 }
